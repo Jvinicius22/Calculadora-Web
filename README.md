@@ -9,7 +9,7 @@ Funções:
 -  Botão "AC" para limpar tudo
 -  Interface responsiva
 
-Linguagens utilizada:
+Linguagens utilizadas:
 - HTML
 - CSS (Grid Layout e Responsividade)
 - JavaScript (Manipulação de DOM e Eventos)
