@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Web</title>
+</head>
+<style>
+
+     *{
+        margin: 0;
+        padding: 0;
+    }
+
+
+        body{
+        background: linear-gradient(130deg, black, #033261);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+        }
+    
+    /*Container geral*/
+    .calc-corpo{
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        padding: 20px;
+        background-color: #033261;
+        border-radius: 15px;
+        max-width: 320px;
+        margin: 0 auto;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .tela{
+        grid-column: 1 / span 4;
+        background-color:whitesmoke;
+        color: black;
+        padding: 20px;
+        font-size: 28px;
+        text-align: right;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        font-family: 'Courier New', monospace;
+        min-height: 40px;
+        overflow: hidden;
+    }
+
+    /*Botões numricos*/
+    .bt-numero{
+        background-color: black;
+        color: white;
+        border: none;
+        padding: 25px;
+        border-radius: 10px;
+        font-size: 22px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .bt-numero:hover{
+        background-color: #033261;
+        transform: translate(-2px);
+    }
+    .bt-numero:active{
+        transform: translateY(0);
+    }
+
+    /*Botões operações*/
+    .bt-operacao{
+        background-color: orange;
+        color: white;
+        font-size: 22px;
+        border-radius: 10px;
+        padding: 20px;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-weight: bold;
+    }
+    .bt-operacao:hover {
+        background-color: #f39c12;
+        transform: translateY(-2px);
+    }
+    
+    .bt-operacao:active {
+        transform: translateY(0);
+    }
+
+     /* Botão AC (limpar) */
+    .bt-limpar {
+        background-color: #e74c3c;
+        color: white;
+        padding: 20px;
+        font-size: 22px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-weight: bold;
+    }
+    .limpa:hover {
+        background-color: #c0392b;
+        transform: translateY(-2px);
+    }
+    
+    .limpa:active {
+        transform: translateY(0);
+    }
+
+    /* Layout responsivo */
+    @media (max-width: 400px) {
+        .calc-botoes {
+            padding: 15px;
+            gap: 8px;
+            max-width: 280px;
+        }
+        
+        .bt-numero, .bt-operacao, .limpa {
+            padding: 18px;
+            font-size: 20px;
+        }
+        
+        .visor {
+            font-size: 24px;
+            padding: 15px;
+        }
+    }
+   
+</style>
+
+<body>
+    <div class="calculadora">
+
+        <div class="tela" id="visor">0</div>
+        <div class="calc-corpo">
+            <button class="bt-limpar" id="limpar-tudo">AC</button>
+
+            <button class="bt-operacao" id="divisao">÷</button>
+            <button class="bt-operacao" id="multiplicacao">x</button>
+            <button class="bt-operacao" id="soma">+</button>
+            <button class="bt-operacao" id="subtracao">-</button>
+
+            <button class="bt-numero">7</button>
+            <button class="bt-numero">8</button>
+            <button class="bt-numero">9</button>
+
+            <button class="bt-numero">4</button>
+            <button class="bt-numero">5</button>
+            <button class="bt-numero">6</button>
+
+            <button class="bt-numero">1</button>
+            <button class="bt-numero">2</button>
+            <button class="bt-numero">3</button>
+            
+            <button class="bt-numero">0</button>
+            <button class="bt-numero">.</button>
+            <button class="bt-operacao" id="igual">=</button>
+        </div>
+
+    </div>
+
+    <!-----JavaScript----->
+    <script>
+        // Seleciona os elementos
+        const visor = document.getElementById('visor');
+        const botaoAC = document.getElementById('limpar-tudo');
+        const botaoIgual = document.getElementById('igual');
+        const botoesNumero = document.querySelectorAll('.bt-numero');
+        const botoesOperacao = document.querySelectorAll('.bt-operacao');
+        
+        // Variáveis para cálculos
+        let valorAtual = '0';
+        let valorAnterior = '';
+        let operacao = '';
+
+        // Atualiza o visor
+        function atualizarVisor(){
+            visor.textContent = valorAtual;
+        }
+
+        // Limpar tudo
+        botaoAC.addEventListener('click', function(){
+             valorAtual = '0';
+             valorAnterior = '';
+             operacao = '';
+             atualizarVisor();
+        });
+
+        // Adiciona números
+        botoesNumero.forEach(botao=> {
+            botao.addEventListener('click', function(){
+                const numero = this.textContent;
+
+                // Se for o ponot decimal
+                if(numero === '.') {
+                    if (!valorAtual.includes('.')) {
+                            valorAtual +='.';
+                    }
+
+                } else{
+                    // Se for zero inicial, substitui
+                    if(valorAtual === '0') {
+                        valorAtual = numero;
+                    } else{
+                        valorAtual += numero;
+                    }
+                }
+
+                atualizarVisor();
+
+            }); //click
+
+        }); //forEach
+
+        // Adiconar operações
+        botoesOperacao.forEach(botao => {
+            botao.addEventListener('click', function() {
+                if(botao.id === 'igual') {
+                    // Realiza o cálculo
+                    if(valorAnterior && operacao) {
+                        const num1 = parseFloat(valorAnterior);
+                        const num2 = parseFloat(valorAtual);
+
+                        switch(operacao) {
+                            case '+':
+                                valorAtual = (num1 + num2).toString();
+                                break;
+
+                            case '-':
+                                valorAtual = (num1 - num2).toString();
+                                break;
+
+                            case 'x':
+                                valorAtual = (num1 * num2).toString();
+                                break;
+
+                            case '÷': 
+                                valorAtual = (num1 / num2).toString();
+                                break;
+                        }
+
+                        valorAnterior = '';
+                        operacao = '';
+
+                    }
+                } else{
+                    //Define operação
+                    if(valorAnterior === '') {
+                        valorAnterior = valorAtual;
+                    }
+                    operacao = this.textContent;
+                    valorAtual = '0';
+                }
+
+                atualizarVisor();
+
+            }); //click
+            
+        }); //forEach
+
+        // Inicializa o visor
+        atualizarVisor();
+
+    </script>
+    
+</body>
+</html>
